@@ -1,0 +1,741 @@
+<html lang="zh"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拼多多智能客服 · 竞品能力对比</title>
+<!-- ===== FONTS: 思源黑体(display/numerals/chrome) + 思源宋体(body) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   CSS THEME — "Blue Professional" 适配中文
+   改这里即可改全局观感
+   ===================================================================== */
+:root{
+  --stage-bg:#d9d6c3;          /* 舞台外底色（letterbox） */
+  --bg:#FDFAE7;                /* 暖奶油画布 —— 永不纯白 */
+  --primary:#1E2BFA;           /* 唯一强调色：钴蓝 */
+  --primary-08:rgba(30,43,250,.08);
+  --primary-12:rgba(30,43,250,.12);
+  --card-bg:rgba(30,43,250,.04);
+  --card-me:rgba(30,43,250,.08);
+  --border:rgba(30,43,250,.20);
+  --ink:#111111;               /* 近黑标题 */
+  --muted:#6B6B6B;             /* 正文灰 */
+  --light:#9A9A9A;             /* 三级元信息灰 */
+  --pos:#0E9F6E;               /* 仅用于"支持/优势"状态 */
+  --warn:#C77D0A;              /* 仅用于"部分/受限"状态 */
+  --neg:#DC2626;               /* 仅用于"不支持"状态 */
+  --f-disp:'Noto Sans SC','Space Grotesk',sans-serif;
+  --f-body:'Noto Serif SC',serif;
+}
+
+/* ===== viewport-base.css（完整内置，勿删） ===== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg);}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg);}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--bg);}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--bg);}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1;}
+img,video,canvas,svg{max-width:100%;max-height:100%;}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff;}
+  .deck-viewport{position:static;overflow:visible;background:#fff;}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none;}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always;}
+  .slide:last-child{break-after:auto;page-break-after:auto;}
+  .deck-controls{display:none!important;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important;}}
+
+/* ===== 通用排版 ===== */
+*{box-sizing:border-box;}
+.slide{font-family:var(--f-body);color:var(--ink);}
+.pad{position:absolute;inset:78px 110px 96px 110px;}
+
+/* 幻灯片页眉：左 eyebrow + 右 tag pill */
+.shead{display:flex;justify-content:space-between;align-items:center;}
+.eyebrow{display:flex;align-items:center;gap:16px;font-family:var(--f-disp);font-weight:700;font-size:25px;color:var(--primary);letter-spacing:0;}
+.eyebrow .num{font-family:'Space Grotesk';font-weight:700;}
+.tagpill{font-family:var(--f-disp);font-weight:500;font-size:21px;color:var(--primary);background:var(--primary-08);padding:9px 26px;border-radius:100px;}
+.aline{width:64px;height:5px;background:var(--primary);border-radius:2px;margin:30px 0 18px;}
+.h2{font-family:var(--f-disp);font-weight:900;font-size:54px;line-height:1.18;color:var(--ink);letter-spacing:0;}
+.lead{font-family:var(--f-body);font-weight:400;font-size:23px;line-height:1.7;color:var(--muted);max-width:1180px;margin-top:14px;}
+
+/* ===== 对比矩阵 ===== */
+.matrix{position:absolute;left:110px;right:110px;display:grid;grid-template-columns:340px repeat(3,1fr);column-gap:16px;}
+.mcell{display:flex;flex-direction:column;justify-content:center;}
+/* 表头 */
+.mh{font-family:var(--f-disp);font-weight:700;font-size:26px;padding:18px 22px;border-radius:12px 12px 0 0;text-align:center;}
+.mh.dim{color:var(--light);font-size:22px;background:transparent;text-align:left;display:flex;align-items:center;}
+.mh.prod{color:var(--ink);background:var(--primary-08);}
+.mh.prod.me{color:#fff;background:var(--primary);}
+.mh .ptag{display:block;font-family:var(--f-body);font-weight:400;font-size:15px;color:var(--muted);margin-top:4px;letter-spacing:0;}
+.mh.prod.me .ptag{color:rgba(255,255,255,.8);}
+/* 行 */
+.ml{font-family:var(--f-disp);font-weight:700;font-size:23px;color:var(--ink);padding:0 22px;display:flex;align-items:center;border-top:1px solid var(--border);min-height:var(--rh);}
+.mc{font-family:var(--f-body);font-weight:400;font-size:20px;line-height:1.45;color:var(--muted);padding:14px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-align:center;min-height:var(--rh);}
+.mc.me{background:var(--card-me);color:var(--ink);font-weight:500;}
+/* 把"本项目"整列描边成一张连续卡片 */
+.colcard{position:absolute;top:0;bottom:0;border:1.6px solid var(--border);border-radius:12px;pointer-events:none;background:transparent;}
+
+/* 状态标记 */
+.st{display:inline-flex;align-items:center;gap:9px;}
+.ic{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:14px;color:#fff;flex:none;}
+.ic.ok{background:var(--pos);}
+.ic.warn{background:var(--warn);}
+.ic.no{background:var(--neg);}
+.st.ok{color:var(--ink);} .st.warn{color:var(--ink);} .st.no{color:var(--light);}
+
+/* ===== 底部 chrome ===== */
+.counter{position:absolute;left:110px;bottom:38px;font-family:'Space Grotesk';font-weight:500;font-size:18px;color:var(--muted);letter-spacing:.05em;}
+.nav{position:absolute;right:110px;bottom:30px;display:flex;gap:14px;}
+.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);color:var(--primary);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.nav button:hover{background:var(--primary);color:#fff;}
+.nav button:disabled{opacity:.3;cursor:default;}
+.nav button:disabled:hover{background:var(--bg);color:var(--primary);}
+.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--primary);z-index:1000;transition:width .4s ease;}
+.hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font-family:'Space Grotesk';font-size:15px;color:var(--light);letter-spacing:.04em;}
+
+/* ===== 进入动画 ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.slide.visible .reveal{opacity:1;transform:translateY(0);}
+.slide.visible .d1{transition-delay:.10s;} .slide.visible .d2{transition-delay:.20s;}
+.slide.visible .d3{transition-delay:.30s;} .slide.visible .d4{transition-delay:.40s;}
+.slide.visible .d5{transition-delay:.50s;} .slide.visible .d6{transition-delay:.60s;}
+.slide.visible .d7{transition-delay:.70s;} .slide.visible .d8{transition-delay:.80s;}
+
+/* ===== 封面 ===== */
+.cover-deco{position:absolute;right:0;top:0;bottom:0;width:36%;background:var(--primary-08);clip-path:polygon(28% 0,100% 0,100% 100%,0% 100%);}
+.cover-dots{position:absolute;right:120px;bottom:140px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;opacity:.3;}
+.cover-dots span{width:8px;height:8px;border-radius:50%;background:var(--primary);}
+.cv-eyebrow{font-family:var(--f-disp);font-weight:700;font-size:24px;color:var(--primary);letter-spacing:.02em;}
+.cv-title{font-family:var(--f-disp);font-weight:900;font-size:104px;line-height:1.12;color:var(--ink);letter-spacing:0;margin-top:8px;}
+.cv-title em{color:var(--primary);font-style:normal;}
+.cv-sub{font-family:var(--f-body);font-weight:400;font-size:26px;line-height:1.7;color:var(--muted);max-width:980px;margin-top:30px;}
+.cv-chips{display:flex;gap:18px;margin-top:46px;}
+.cv-chip{padding:16px 30px;border:1.5px solid var(--border);background:var(--card-bg);border-radius:14px;}
+.cv-chip b{font-family:var(--f-disp);font-weight:700;font-size:30px;color:var(--ink);}
+.cv-chip.me b{color:var(--primary);}
+.cv-chip span{display:block;font-family:var(--f-body);font-size:17px;color:var(--muted);margin-top:4px;}
+.cv-meta{position:absolute;left:110px;bottom:54px;font-family:'Space Grotesk';font-size:18px;color:var(--light);letter-spacing:.08em;}
+
+/* ===== 定位速览 三卡 ===== */
+.poscards{position:absolute;left:110px;right:110px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.poscard{border:1.5px solid var(--border);background:var(--card-bg);border-radius:16px;padding:38px 36px;display:flex;flex-direction:column;min-height:520px;}
+.poscard.me{background:var(--card-me);border-color:var(--primary);}
+.poscard .idx{font-family:'Space Grotesk';font-weight:700;font-size:22px;color:var(--primary);}
+.poscard h3{font-family:var(--f-disp);font-weight:900;font-size:40px;color:var(--ink);margin:14px 0 6px;}
+.poscard .role{font-family:var(--f-disp);font-weight:500;font-size:22px;color:var(--primary);line-height:1.4;}
+.poscard .desc{font-family:var(--f-body);font-weight:400;font-size:21px;line-height:1.75;color:var(--muted);margin-top:22px;}
+.poscard .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:24px;}
+.poscard .tags span{font-family:var(--f-disp);font-weight:500;font-size:17px;color:var(--primary);background:var(--primary-08);padding:7px 16px;border-radius:100px;}
+
+/* ===== 优势 insight ===== */
+.insights{position:absolute;left:110px;right:110px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:24px 30px;}
+.ins{position:relative;border:1.5px solid var(--border);background:var(--card-bg);border-radius:14px;padding:30px 34px 30px 96px;min-height:228px;}
+.ins .no{position:absolute;left:34px;top:30px;font-family:'Space Grotesk';font-weight:700;font-size:40px;color:var(--primary);}
+.ins h4{font-family:var(--f-disp);font-weight:900;font-size:30px;color:var(--ink);margin:0 0 12px;}
+.ins ul{margin:0;padding-left:20px;}
+.ins li{font-family:var(--f-body);font-weight:400;font-size:20px;line-height:1.6;color:var(--muted);margin-bottom:6px;}
+.ins li b{color:var(--ink);font-weight:600;}
+
+/* ===== vs 两栏 ===== */
+.vscols{position:absolute;left:110px;right:110px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.vscol{border:1.5px solid var(--border);background:var(--card-bg);border-radius:16px;padding:34px 38px;}
+.vscol .vh{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;}
+.vscol .vh b{font-family:var(--f-disp);font-weight:900;font-size:34px;color:var(--ink);}
+.vscol .vh span{font-family:var(--f-disp);font-weight:500;font-size:20px;color:var(--primary);}
+.vscol p{font-family:var(--f-body);font-weight:400;font-size:20.5px;line-height:1.78;color:var(--muted);margin:0 0 16px;}
+.vscol .hl{background:var(--primary-08);border-left:4px solid var(--primary);border-radius:10px;padding:18px 22px;}
+.vscol .hl p{margin:0;color:var(--ink);font-family:var(--f-disp);font-weight:500;font-size:20px;line-height:1.55;}
+
+/* ===== 本质差异 closing ===== */
+.closing-circ{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:560px;height:560px;border:1px solid var(--border);border-radius:50%;opacity:.4;}
+.closing-circ.in{width:400px;height:400px;opacity:.3;}
+.essence{position:absolute;left:110px;right:110px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.ess{border:1.5px solid var(--border);background:var(--card-bg);border-radius:16px;padding:34px 32px;}
+.ess.me{background:var(--card-me);border-color:var(--primary);}
+.ess .name{font-family:var(--f-disp);font-weight:900;font-size:32px;color:var(--ink);}
+.ess.me .name{color:var(--primary);}
+.ess .quote{font-family:var(--f-disp);font-weight:700;font-size:25px;line-height:1.4;color:var(--ink);margin:16px 0 14px;}
+.ess .ar{font-family:var(--f-body);font-weight:400;font-size:20px;line-height:1.7;color:var(--muted);}
+
+/* ===== 成本分析页：分档位报价表 ===== */
+.ptwrap{position:absolute;left:100px;right:100px;top:294px;}
+.pttitle{display:flex;align-items:baseline;gap:14px;margin:0 0 10px;}
+.pttitle b{font-family:var(--f-disp);font-weight:900;font-size:25px;color:var(--ink);display:flex;align-items:center;gap:11px;}
+.pttitle b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--primary);}
+.pttitle span{font-family:var(--f-body);font-weight:400;font-size:18px;color:var(--muted);}
+.ptab{position:relative;display:grid;column-gap:10px;}
+.ptab .h{font-family:var(--f-disp);font-weight:700;font-size:21px;color:var(--ink);text-align:center;padding:11px 8px;background:var(--primary-08);border-radius:10px 10px 0 0;}
+.ptab .h.lbl{background:transparent;color:var(--light);text-align:left;font-size:18px;padding-left:16px;}
+.ptab .l{font-family:var(--f-disp);font-weight:700;font-size:19px;color:var(--ink);display:flex;align-items:center;padding:0 16px;border-top:1px solid var(--border);min-height:var(--ph,48px);}
+.ptab .v{font-family:var(--f-body);font-weight:400;font-size:19px;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border-top:1px solid var(--border);min-height:var(--ph,48px);}
+.ptab .v.price{font-family:var(--f-disp);font-weight:700;font-size:23px;color:var(--primary);background:var(--primary-08);}
+.ptnote{margin-top:14px;font-family:var(--f-body);font-weight:400;font-size:18px;line-height:1.6;color:var(--muted);}
+.ptnote b{color:var(--ink);font-weight:600;}
+
+/* ===== 能力实证（功能截图）页 ===== */
+.proofrow{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pcard{border:1.5px solid var(--border);background:var(--card-bg);border-radius:16px;padding:24px 24px 26px;display:flex;flex-direction:column;}
+.pcard .ptag{font-family:var(--f-disp);font-weight:700;font-size:16px;color:var(--primary);letter-spacing:.04em;}
+.pcard h4{font-family:var(--f-disp);font-weight:900;font-size:25px;color:var(--ink);margin:8px 0 6px;}
+.pcard .psub{font-family:var(--f-body);font-weight:400;font-size:18px;line-height:1.5;color:var(--muted);min-height:54px;margin-bottom:16px;}
+.pframe{height:372px;background:#ffffff;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pframe img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;transition:transform .2s;}
+.pframe:hover img{transform:scale(1.02);}
+
+/* ===== 图片放大 lightbox ===== */
+.lightbox{position:fixed;inset:0;z-index:20000;background:rgba(8,10,18,.85);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:48px;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+.lightbox.show{opacity:1;pointer-events:auto;}
+.lightbox img{max-width:94vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55);cursor:zoom-out;transform:scale(.96);transition:transform .25s ease;}
+.lightbox.show img{transform:scale(1);}
+.lbclose{position:fixed;top:26px;right:32px;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.lbclose:hover{background:rgba(255,255,255,.25);}
+.lbhint{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:.04em;}
+
+/* 编辑入口 */
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer;}
+.edit-toggle{position:fixed;top:16px;left:16px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10001;}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto;}
+.edit-toggle.active{background:var(--primary);}
+[contenteditable="true"]{outline:2px dashed var(--border);outline-offset:3px;border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage" style="transform: translate(143.111px, 0px) scale(1.18426);">
+
+  <!-- ============ S1 封面 ============ -->
+  <section class="slide title-slide">
+    <div class="cover-deco"></div>
+    <div class="cover-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="pad">
+      <div class="cv-eyebrow reveal d1">拼多多智能客服 · 竞品能力对比</div>
+      <div class="aline reveal d1"></div>
+      <h1 class="cv-title reveal d2" contenteditable="true">同一赛道，<br><em>三种打法</em>的较量</h1>
+      <p class="cv-sub reveal d3" contenteditable="true">从产品定位、平台接入、AI 能力到测试评估体系，逐项拆解本项目相较云朵 AI 与乐言科技的真实差距与核心优势。</p>
+      <div class="cv-chips reveal d4">
+        <div class="cv-chip me"><b>本项目</b><span>RPA + LLM · 数据全量控制工具箱</span></div>
+        <div class="cv-chip"><b>云朵 AI</b><span>多平台聚合 · 轻量话术工具</span></div>
+        <div class="cv-chip"><b>乐言科技</b><span>电商 AI 销售转化系统</span></div>
+      </div>
+    </div>
+    <div class="cv-meta reveal d5">INTERNAL REVIEW · 2026 · 仅供内部分享</div>
+  </section>
+
+  <!-- ============ S2 定位速览 ============ -->
+  <section class="slide">
+    <div class="pad">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">00</span>&nbsp;三家本质定位</div><div class="tagpill" contenteditable="true">先看清各自是什么</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">三款产品，本就不是同一种东西</h2>
+    </div>
+    <div class="poscards">
+      <div class="poscard me reveal d1">
+        <div class="idx">A · 本项目</div>
+        <h3 contenteditable="true">本项目</h3>
+        <div class="role" contenteditable="true">RPA + LLM + 数据全量控制工具箱</div>
+        <div class="desc" contenteditable="true">直接操作网页 DOM，把"人能看到的"全部交给 AI；强在数据完整性、可控性与可测试性。</div>
+        <div class="tags"><span>强控制</span><span>强采集</span><span>强可定制</span></div>
+      </div>
+      <div class="poscard reveal d2">
+        <div class="idx">B · 云朵 AI</div>
+        <h3 contenteditable="true">云朵 AI</h3>
+        <div class="role" contenteditable="true">轻量话术工具</div>
+        <div class="desc" contenteditable="true">依赖规则 + FAQ + 基础 AI，多平台聚合快捷回复；配置固定问题，转人工靠关键词匹配。</div>
+        <div class="tags"><span>轻量</span><span>多平台</span><span>规则话术</span></div>
+      </div>
+      <div class="poscard reveal d3">
+        <div class="idx">C · 乐言科技</div>
+        <h3 contenteditable="true">乐言科技</h3>
+        <div class="role" contenteditable="true">电商转化闭环系统</div>
+        <div class="desc" contenteditable="true">强在 GMV 转化与运营策略，配套数据看板与多套营销配置；更像一套客服管理系统。</div>
+        <div class="tags"><span>强转化</span><span>运营闭环</span><span>多看板</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S3 产品定位总览 表 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">01</span>&nbsp;产品定位总览</div><div class="tagpill" contenteditable="true">定位 · 形态 · 技术 · 部署</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">同样内嵌网页，底层路线大不相同</h2>
+    </div>
+    <div class="matrix" id="m1" style="top:330px;--rh:118px;">
+      <div class="colcard" style="left:356px;width:calc((100% - 340px - 32px)/3);"></div>
+      <div class="mcell mh dim">维度</div>
+      <div class="mcell mh prod me">本项目</div>
+      <div class="mcell mh prod">云朵 AI 客服</div>
+      <div class="mcell mh prod">乐言科技</div>
+
+      <div class="ml" contenteditable="true">产品定位</div>
+      <div class="mc me" contenteditable="true">RPA 驱动 · 自由模型客服工具箱</div>
+      <div class="mc" contenteditable="true">多平台聚合话术工具</div>
+      <div class="mc" contenteditable="true">电商 AI 销售转化系统</div>
+
+      <div class="ml" contenteditable="true">产品形态</div>
+      <div class="mc me" contenteditable="true">Electron 桌面应用 + Chrome 注入</div>
+      <div class="mc" contenteditable="true">桌面端内嵌网页</div>
+      <div class="mc" contenteditable="true">SaaS 云端系统</div>
+
+      <div class="ml" contenteditable="true">技术路径</div>
+      <div class="mc me" contenteditable="true">DOM 注入 + RPA + LLM 自由接入</div>
+      <div class="mc" contenteditable="true">RPA + 规则话术 + 多模型切换</div>
+      <div class="mc" contenteditable="true">电商垂直模型 + API 体系</div>
+
+      <div class="ml" contenteditable="true">部署方式</div>
+      <div class="mc me" contenteditable="true">本地部署（可自建数据库）</div>
+      <div class="mc" contenteditable="true">云端</div>
+      <div class="mc" contenteditable="true">云端</div>
+
+      <div class="ml" contenteditable="true">核心特点</div>
+      <div class="mc me" contenteditable="true">强控制 · 强采集 · 强可定制</div>
+      <div class="mc" contenteditable="true">轻量快捷回复工具</div>
+      <div class="mc" contenteditable="true">强转化 · 强运营闭环</div>
+    </div>
+  </section>
+
+  <!-- ============ S4 接入方式 表 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">02</span>&nbsp;拼多多接入能力</div><div class="tagpill" contenteditable="true">核心差异</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">接入越底层，能拿到的数据越完整</h2>
+    </div>
+    <div class="matrix" id="m2" style="top:340px;--rh:150px;">
+      <div class="colcard" style="left:356px;width:calc((100% - 340px - 32px)/3);"></div>
+      <div class="mcell mh dim">能力</div>
+      <div class="mcell mh prod me">本项目</div>
+      <div class="mcell mh prod">云朵 AI</div>
+      <div class="mcell mh prod">乐言</div>
+
+      <div class="ml" contenteditable="true">接入方式</div>
+      <div class="mc me" contenteditable="true">DOM 注入 + RPA 直接操作网页</div>
+      <div class="mc" contenteditable="true">RPA / 页面层封装</div>
+      <div class="mc" contenteditable="true">官方 API</div>
+
+      <div class="ml" contenteditable="true">是否依赖 API</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>不依赖</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>部分依赖</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>完全依赖</span></div>
+
+      <div class="ml" contenteditable="true">可控范围</div>
+      <div class="mc me" contenteditable="true">全页面 DOM</div>
+      <div class="mc" contenteditable="true">限制页面功能</div>
+      <div class="mc" contenteditable="true">API 开放范围</div>
+    </div>
+    <p class="lead reveal d4" style="position:absolute;left:110px;top:870px;" contenteditable="true">本项目以 DOM 注入直接操作页面：<b style="color:var(--ink)">人工能看到的数据，AI 就能获取</b>，不受平台 API 开放范围限制。</p>
+  </section>
+
+  <!-- ============ S4.5 成本分析 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">¥</span>&nbsp;成本分析</div><div class="tagpill" contenteditable="true">竞品报价对照</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">竞品按档位计费，本项目按用量自主可控</h2>
+    </div>
+    <div class="ptwrap">
+      <!-- 云朵 AI 客服 · 5 档 -->
+      <div class="pttitle reveal d1"><b contenteditable="true">云朵 AI 客服</b><span contenteditable="true">5 档套餐 · ¥368/月 起 → ¥35,999/年</span></div>
+      <div class="ptab reveal d1" style="grid-template-columns:200px repeat(5,1fr);--ph:46px;">
+        <div class="h lbl">档位</div>
+        <div class="h">基础版</div><div class="h">轻量版</div><div class="h">标准版</div><div class="h">进阶版</div><div class="h">专业版</div>
+
+        <div class="l" contenteditable="true">价格</div>
+        <div class="v price" contenteditable="true">¥368/月</div><div class="v price" contenteditable="true">¥3,299/年</div><div class="v price" contenteditable="true">¥6,599/年</div><div class="v price" contenteditable="true">¥11,999/年</div><div class="v price" contenteditable="true">¥35,999/年</div>
+
+        <div class="l" contenteditable="true">AI 算力</div>
+        <div class="v" contenteditable="true">1 万条/月</div><div class="v" contenteditable="true">20 万条/年</div><div class="v" contenteditable="true">48 万条/年</div><div class="v" contenteditable="true">110 万条/年</div><div class="v" contenteditable="true">400 万条/年</div>
+
+        <div class="l" contenteditable="true">日接待人数约</div>
+        <div class="v" contenteditable="true">10–30 人</div><div class="v" contenteditable="true">100–180 人</div><div class="v" contenteditable="true">360–500 人</div><div class="v" contenteditable="true">500–1000 人</div><div class="v" contenteditable="true">2500–4500 人</div>
+
+        <div class="l" contenteditable="true">子账号数量</div>
+        <div class="v" contenteditable="true">0</div><div class="v" contenteditable="true">1</div><div class="v" contenteditable="true">2</div><div class="v" contenteditable="true">5</div><div class="v" contenteditable="true">30</div>
+
+        <div class="l" contenteditable="true">店铺数量</div>
+        <div class="v" contenteditable="true">30</div><div class="v" contenteditable="true">不限制</div><div class="v" contenteditable="true">不限制</div><div class="v" contenteditable="true">不限制</div><div class="v" contenteditable="true">不限制</div>
+      </div>
+
+      <!-- 乐言电商智能体 · 4 档 -->
+      <div class="pttitle reveal d2" style="margin-top:30px;"><b contenteditable="true">乐言电商智能体</b><span contenteditable="true">4 档套餐 · ¥20,888/年 起 → ¥128,888/年</span></div>
+      <div class="ptab reveal d2" style="grid-template-columns:200px repeat(4,1fr);--ph:46px;">
+        <div class="h lbl">档位</div>
+        <div class="h">Basic</div><div class="h">Pro</div><div class="h">Max</div><div class="h">Ultra</div>
+
+        <div class="l" contenteditable="true">价格</div>
+        <div class="v price" contenteditable="true">¥20,888/年</div><div class="v price" contenteditable="true">¥30,888/年</div><div class="v price" contenteditable="true">¥51,888/年</div><div class="v price" contenteditable="true">¥128,888/年</div>
+
+        <div class="l" contenteditable="true">含接待量</div>
+        <div class="v" contenteditable="true">18 万人次/年</div><div class="v" contenteditable="true">40 万人次/年</div><div class="v" contenteditable="true">100 万人次/年</div><div class="v" contenteditable="true">300 万人次/年</div>
+
+        <div class="l" contenteditable="true">含店铺数</div>
+        <div class="v" contenteditable="true">5</div><div class="v" contenteditable="true">10</div><div class="v" contenteditable="true">30</div><div class="v" contenteditable="true">50</div>
+
+        <div class="l" contenteditable="true">含商品数</div>
+        <div class="v" contenteditable="true">2,000</div><div class="v" contenteditable="true">5,000</div><div class="v" contenteditable="true">18,000</div><div class="v" contenteditable="true">35,000</div>
+      </div>
+
+      <div class="ptnote reveal d3" contenteditable="true">注：云朵 AI 按 <b>算力条数 + 日接待人数</b> 分档，乐言按 <b>年接待人次 + 店铺/商品数</b> 分档；两者均为<b>固定套餐阶梯计费</b>，超量需增购或升档。本项目按 LLM 实际用量计费，无档位墙。</div>
+    </div>
+  </section>
+
+  <!-- ============ S5 核心操作能力 表 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">02</span>&nbsp;核心操作能力</div><div class="tagpill" contenteditable="true">读取 · 物流 · 登录 · 输入</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">操作颗粒度：本项目可触达整页元素</h2>
+    </div>
+    <div class="matrix" id="m3" style="top:316px;--rh:118px;">
+      <div class="colcard" style="left:356px;width:calc((100% - 340px - 32px)/3);"></div>
+      <div class="mcell mh dim">能力</div>
+      <div class="mcell mh prod me">本项目</div>
+      <div class="mcell mh prod">云朵 AI</div>
+      <div class="mcell mh prod">乐言</div>
+
+      <div class="ml" contenteditable="true">消息读取</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>DOM 级全量（图文 / 订单 / 物流）</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>DOM</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>API 文本</span></div>
+
+      <div class="ml" contenteditable="true">物流信息操作</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>可点击 / 抓取物流按钮</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>不支持</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>不支持</span></div>
+
+      <div class="ml" contenteditable="true">自动登录</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>自动识别并重登</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>手动维护</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>手动维护</span></div>
+
+      <div class="ml" contenteditable="true">输入回复</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>模拟真实键盘输入</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>模拟真实键盘输入</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>API 发送</span></div>
+
+      <div class="ml" contenteditable="true">对话消息获取</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>页面抓取</span></div>
+      <div class="mc" contenteditable="true"><div><br></div><div><span class="ic ok" style="background: none 0% 0% / auto repeat scroll padding-box border-box rgb(14, 159, 110);">✓</span><span style="color: rgb(17, 17, 17);">页面抓取</span></div></div>
+      <div class="mc" contenteditable="true"><div><span class="ic ok" style="background: none 0% 0% / auto repeat scroll padding-box border-box rgb(14, 159, 110);">✓</span><span style="color: rgb(17, 17, 17);">API 获取</span></div><div><br></div></div>
+    </div>
+  </section>
+
+  <!-- ============ S6 模型与架构 表 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">03</span>&nbsp;AI 能力 · 模型与架构</div><div class="tagpill" contenteditable="true">模型自由度</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">模型控制权握在自己手里</h2>
+    </div>
+    <div class="matrix" id="m4" style="top:330px;--rh:140px;">
+      <div class="colcard" style="left:356px;width:calc((100% - 340px - 32px)/3);"></div>
+      <div class="mcell mh dim">维度</div>
+      <div class="mcell mh prod me">本项目</div>
+      <div class="mcell mh prod">云朵 AI</div>
+      <div class="mcell mh prod">乐言</div>
+
+      <div class="ml" contenteditable="true">模型能力</div>
+      <div class="mc me" contenteditable="true">任意 LLM 自由接入</div>
+      <div class="mc" contenteditable="true">固定模型 + 切换</div>
+      <div class="mc" contenteditable="true">自研垂直模型</div>
+
+      <div class="ml" contenteditable="true">模型控制权</div>
+      <div class="mc me" contenteditable="true">完全自主</div>
+      <div class="mc" contenteditable="true">厂商控制</div>
+      <div class="mc" contenteditable="true">厂商控制</div>
+
+      <div class="ml" contenteditable="true">是否可替换模型</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>可随时切换</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>不可</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>不可</span></div>
+
+      <div class="ml" contenteditable="true">知识体系</div>
+      <div class="mc me" contenteditable="true">提示词 + 商品 + 状态判断</div>
+      <div class="mc" contenteditable="true">FAQ 关键词</div>
+      <div class="mc" contenteditable="true">电商知识库</div>
+    </div>
+  </section>
+
+  <!-- ============ S7 回复与策略 表 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:188px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">03</span>&nbsp;AI 能力 · 回复与策略</div><div class="tagpill" contenteditable="true">分阶段 · 转人工 · 质检</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">分阶段话术 + 评分闭环是关键分水岭</h2>
+    </div>
+    <div class="matrix" id="m5" style="top:300px;--rh:104px;">
+      <div class="colcard" style="left:356px;width:calc((100% - 340px - 32px)/3);"></div>
+      <div class="mcell mh dim">能力</div>
+      <div class="mcell mh prod me">本项目</div>
+      <div class="mcell mh prod">云朵 AI</div>
+      <div class="mcell mh prod">乐言</div>
+
+      <div class="ml" contenteditable="true">售前 / 售中 / 售后</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>独立策略体系</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>统一话术</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>全链路</span></div>
+
+      <div class="ml" contenteditable="true">转人工策略</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>规则 + 语义 + 超时</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>关键词</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>智能转接</span></div>
+
+      <div class="ml" contenteditable="true">违规词处理</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>AI 后处理替换</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>质检系统</span></div>
+
+      <div class="ml" contenteditable="true">多类型消息</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>订单 / 物流 / 商品卡</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>部分支持</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>API 限制</span></div>
+
+      <div class="ml" contenteditable="true">随机变量</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>支持随机回复</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>不支持</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>不支持</span></div>
+
+      <div class="ml" contenteditable="true">AI 评分体系</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>6 维 100 分制</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>质检体系</span></div>
+    </div>
+  </section>
+
+  <!-- ============ S8 测试与评估 表 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">04</span>&nbsp;测试与评估体系</div><div class="tagpill" contenteditable="true">核心差异 · 竞品空白</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">模拟测试 + 批量评分，是竞品几乎没有的能力</h2>
+    </div>
+    <div class="matrix" id="m6" style="top:340px;--rh:140px;">
+      <div class="colcard" style="left:356px;width:calc((100% - 340px - 32px)/3);"></div>
+      <div class="mcell mh dim">能力</div>
+      <div class="mcell mh prod me">本项目</div>
+      <div class="mcell mh prod">云朵 AI</div>
+      <div class="mcell mh prod">乐言</div>
+
+      <div class="ml" contenteditable="true">模拟对话测试</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>多角色多轮模拟</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+
+      <div class="ml" contenteditable="true">批量 Excel 测试</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>批量生成 + 评分 + 导出</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+
+      <div class="ml" contenteditable="true">AI 评分体系</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>6 维评分模型</span></div>
+      <div class="mc" contenteditable="true"><span class="st no"><span class="ic no">✕</span>无</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>质检替代</span></div>
+
+      <div class="ml" contenteditable="true">数据分析</div>
+      <div class="mc me" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>数据看板+历史记录</span></div>
+      <div class="mc" contenteditable="true"><span class="st warn"><span class="ic warn">!</span>基础统计</span></div>
+      <div class="mc" contenteditable="true"><span class="st ok"><span class="ic ok">✓</span>报表系统</span></div>
+    </div>
+  </section>
+
+  <!-- ============ S9 逐一对比小结 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">05</span>&nbsp;逐一对比小结</div><div class="tagpill" contenteditable="true">vs 云朵 AI · vs 乐言</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">同思路，差在数据完整性与可控性</h2>
+    </div>
+    <div class="vscols">
+      <div class="vscol reveal d1">
+        <div class="vh"><b>vs 云朵 AI</b><span>思路相同，能力分层</span></div>
+        <p contenteditable="true">两者都基于"桌面应用内嵌网页"，但本项目在<b style="color:var(--ink)">物流信息获取</b>与<b style="color:var(--ink)">AI 分阶段回复</b>上更强，可按销售阶段配置不同话术。</p>
+        <p contenteditable="true">云朵 AI 重规则话术、轻 AI：需配置大量固定问题，转人工仍靠关键词；无会话历史、无数据看板、无超时预警，界面靠弹窗聚合较混乱，也没有团队账号体系。</p>
+        <div class="hl"><p contenteditable="true">差距点：分阶段策略 · 物流操作 · 会话沉淀 · 超时通知 · 团队账号</p></div>
+      </div>
+      <div class="vscol reveal d2">
+        <div class="vh"><b>vs 乐言科技</b><span>更像客服管理系统</span></div>
+        <p contenteditable="true">乐言多模态识别强（图片 / 语音），沉淀高频问答库，配套店铺 RPA 工具；完整看板实时统计接待量、回复率、转化金额、节省人力等核心指标。</p>
+        <p contenteditable="true">但其只承接简单咨询，复杂问题转人工，且<b style="color:var(--ink)">依赖 API</b>——只能获取 API 开放的数据。本项目以插件式 AI 辅助为主，数据获取不受 API 边界限制。</p>
+        <div class="hl"><p contenteditable="true">差距点：数据全量获取 · 模型自由度 · 不受 API 约束</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S10 本项目核心优势 ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">05</span>&nbsp;本项目核心优势</div><div class="tagpill" contenteditable="true">竞品不可替代的能力</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">四项不可替代的差异化能力</h2>
+    </div>
+    <div class="insights">
+      <div class="ins reveal d1"><div class="no">01</div><h4 contenteditable="true">RPA 级 DOM 控制能力</h4>
+        <ul><li contenteditable="true">可直接操作拼多多网页 DOM</li><li contenteditable="true">读取商品卡 / 订单卡 / 物流卡，<b>人工看到什么，AI 就能拿到什么</b></li><li contenteditable="true">可点击物流、按钮等页面元素</li></ul></div>
+      <div class="ins reveal d2"><div class="no">02</div><h4 contenteditable="true">全量数据获取能力</h4>
+        <ul><li contenteditable="true">不受 API 开放范围限制</li><li contenteditable="true">获取完整对话上下文与页面信息</li><li contenteditable="true">为 AI 决策提供更充分的依据</li></ul></div>
+      <div class="ins reveal d3"><div class="no">03</div><h4 contenteditable="true">AI 测试与评估闭环</h4>
+        <ul><li contenteditable="true"><b>模拟测试 → 批量评分 → 优化 → 再验证</b></li><li contenteditable="true">6 维 100 分制量化回复质量</li><li contenteditable="true">及时掌握提示词修改效果</li></ul></div>
+      <div class="ins reveal d4"><div class="no">04</div><h4 contenteditable="true">模型自由度</h4>
+        <ul><li contenteditable="true">可接入任意 LLM（DeepSeek / GPT / 通义 等）</li><li contenteditable="true">成本与效果自主控制</li><li contenteditable="true">不被单一厂商模型绑定</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ S10.5 能力实证（功能截图） ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">05</span>&nbsp;能力实证</div><div class="tagpill" contenteditable="true">真实功能截图</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">差异化能力，落到产品里长这样</h2>
+    </div>
+    <div class="proofrow">
+      <div class="pcard reveal d1">
+        <div class="ptag" contenteditable="true">差异化 · 分阶段话术</div>
+        <h4 contenteditable="true">分阶段提示词体系</h4>
+        <div class="psub" contenteditable="true">通用 / 售前 / 售中 / 售后 独立提示词，按销售阶段精准应答，而非统一话术。</div>
+        <div class="pframe"><img src="assets/proof-prompt.jpg" alt="分阶段提示词配置"></div>
+      </div>
+      <div class="pcard reveal d2">
+        <div class="ptag" contenteditable="true">差异化 · 测试评估闭环</div>
+        <h4 contenteditable="true">模拟测试 · 多轮对话</h4>
+        <div class="psub" contenteditable="true">多角色、多轮模拟顾客对话，上线前直观验证回复效果，竞品几乎空白。</div>
+        <div class="pframe"><img src="assets/proof-sim.jpg" alt="模拟测试多轮对话"></div>
+      </div>
+      <div class="pcard reveal d3">
+        <div class="ptag" contenteditable="true">差异化 · 合规可控</div>
+        <h4 contenteditable="true">关键词回复 + 违规词替换</h4>
+        <div class="psub" contenteditable="true">规则关键词秒级回复，AI 生成正文自动替换违规词（如"运费险"→"退货包运费"）。</div>
+        <div class="pframe"><img src="assets/proof-keyword.jpg" alt="关键词回复与违规词替换规则"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S10.6 能力实证 II（数据/管理/沉淀） ============ -->
+  <section class="slide">
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">05</span>&nbsp;能力实证</div><div class="tagpill" contenteditable="true">数据 · 管理 · 沉淀</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">看板、预警、会话沉淀</h2>
+    </div>
+    <div class="proofrow">
+      <div class="pcard reveal d1">
+        <div class="ptag" contenteditable="true">差异化 · 超时预警</div>
+        <h4 contenteditable="true">超时预警 + 多店铺管理</h4>
+        <div class="psub" contenteditable="true">自定义超时阈值，消息超时自动提示（可推送飞书）；多店铺、多账号集中管理。</div>
+        <div class="pframe"><img src="assets/proof-timeout.jpg" alt="超时预警监控与店铺管理"></div>
+      </div>
+      <div class="pcard reveal d2">
+        <div class="ptag" contenteditable="true">差异化 · 数据可视化</div>
+        <h4 contenteditable="true">数据看板</h4>
+        <div class="psub" contenteditable="true">会话总量、响应时长、回复率、转人工率实时统计，接待趋势一目了然。</div>
+        <div class="pframe"><img src="assets/proof-dashboard.jpg" alt="运营数据统计看板"></div>
+      </div>
+      <div class="pcard reveal d3">
+        <div class="ptag" contenteditable="true">差异化 · 会话沉淀</div>
+        <h4 contenteditable="true">对话记录查看</h4>
+        <div class="psub" contenteditable="true">完整会话历史，阶段 / 状态标记，支持 AI 评分与备注；竞品无会话沉淀。</div>
+        <div class="pframe"><img src="assets/proof-chatlog.jpg" alt="对话记录与详情"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S11 本质差异 closing ============ -->
+  <section class="slide closing active visible">
+    <div class="closing-circ"></div><div class="closing-circ in"></div>
+    <div class="pad" style="bottom:auto;height:200px;">
+      <div class="shead"><div class="eyebrow" contenteditable="true"><span class="num">06</span>&nbsp;本质差异</div><div class="tagpill" contenteditable="true">一句话区分三者</div></div>
+      <div class="aline"></div>
+      <h2 class="h2" contenteditable="true">三者的能力本质</h2>
+    </div>
+    <div class="essence">
+      <div class="ess reveal d1"><div class="name">云朵 AI</div><div class="quote" contenteditable="true">"轻量话术工具"</div><div class="ar" contenteditable="true">依赖规则 + FAQ + 基础 AI，快速但浅。</div></div>
+      <div class="ess reveal d2"><div class="name">乐言科技</div><div class="quote" contenteditable="true">"电商转化闭环系统"</div><div class="ar" contenteditable="true">强在 GMV 转化与运营策略，多数据看板、多配置方案。</div></div>
+      <div class="ess me reveal d3"><div class="name">本项目</div><div class="quote" contenteditable="true">"RPA + LLM + 数据全量控制工具箱"</div><div class="ar" contenteditable="true">强在数据完整性 + 可控性 + 可测试性。</div></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- chrome -->
+<div class="progress" id="progress" style="width: 100%;"></div>
+<div class="counter" id="counter">14 / 14</div>
+<nav class="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页" disabled="">›</button></nav>
+<div class="hint" id="hint">编辑中 · Ctrl+S 保存 · 再按 E 退出</div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle active" id="editToggle" title="编辑模式 (E)">✏️</button>
+<!-- 图片放大层 -->
+<div class="lightbox" id="lightbox"><button class="lbclose" id="lbClose" aria-label="关闭">×</button><img id="lbImg" alt="超时预警监控与店铺管理"><div class="lbhint">点击图片任意处 或 按 Esc 关闭</div></div>
+
+<script>
+/* ===================== 放映控制器 ===================== */
+class Deck{
+  constructor(){
+    this.slides=[...document.querySelectorAll('.slide')];
+    this.i=0; this.stage=document.getElementById('deckStage');
+    this.scale(); addEventListener('resize',()=>this.scale());
+    this.keys(); this.touch();
+    document.getElementById('prev').onclick=()=>this.go(this.i-1);
+    document.getElementById('next').onclick=()=>this.go(this.i+1);
+    this.show(0);
+  }
+  scale(){const f=Math.min(innerWidth/1920,innerHeight/1080);
+    this.stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`;}
+  show(n){this.i=Math.max(0,Math.min(n,this.slides.length-1));
+    this.slides.forEach((s,k)=>{s.classList.toggle('active',k===this.i);s.classList.toggle('visible',k===this.i);});
+    const t=this.slides.length;
+    document.getElementById('counter').textContent=String(this.i+1).padStart(2,'0')+' / '+String(t).padStart(2,'0');
+    document.getElementById('progress').style.width=((this.i+1)/t*100)+'%';
+    document.getElementById('prev').disabled=this.i===0;
+    document.getElementById('next').disabled=this.i===t-1;}
+  go(n){this.show(n);}
+  keys(){addEventListener('keydown',e=>{
+    if(e.target.getAttribute&&e.target.getAttribute('contenteditable')==='true')return;
+    if(document.getElementById('lightbox').classList.contains('show'))return; // 放大时不翻页
+    if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();this.go(this.i+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();this.go(this.i-1);}
+    else if(e.key==='Home')this.go(0); else if(e.key==='End')this.go(this.slides.length-1);});}
+  touch(){let x=null;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+    addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;
+      if(Math.abs(dx)>50)dx<0?this.go(this.i+1):this.go(this.i-1);x=null;},{passive:true});}
+}
+const deck=new Deck();
+
+/* ===================== 图片点击放大 ===================== */
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+function openLb(src,alt){lbImg.src=src;lbImg.alt=alt||'';lb.classList.add('show');}
+function closeLb(){lb.classList.remove('show');setTimeout(()=>{if(!lb.classList.contains('show'))lbImg.removeAttribute('src');},260);}
+document.querySelectorAll('.pframe img').forEach(im=>{
+  im.addEventListener('click',e=>{e.stopPropagation();openLb(im.getAttribute('src'),im.alt);});
+});
+lb.addEventListener('click',closeLb);
+document.getElementById('lbClose').addEventListener('click',e=>{e.stopPropagation();closeLb();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('show')){e.preventDefault();closeLb();}},true);
+
+/* ===================== 内联编辑 ===================== */
+const editor={isActive:false,
+  toggle(){this.isActive=!this.isActive;
+    const t=document.getElementById('editToggle');t.classList.toggle('active',this.isActive);
+    document.querySelectorAll('.h2,.lead,.ml,.mc,.cv-title,.cv-sub,.poscard h3,.poscard .desc,.role,.ins h4,.ins li,.vscol p,.ess .quote,.ess .ar,.eyebrow,.tagpill,.pttitle b,.pttitle span,.ptab .l,.ptab .v,.ptnote,.pcard h4,.pcard .psub,.pcard .ptag')
+      .forEach(el=>el.setAttribute('contenteditable',this.isActive));
+    document.getElementById('hint').textContent=this.isActive?'编辑中 · Ctrl+S 保存 · 再按 E 退出':'← → 翻页 · 按 E 编辑';}};
+document.getElementById('editToggle').addEventListener('click',()=>editor.toggle());
+const hz=document.querySelector('.edit-hotzone'),et=document.getElementById('editToggle');let ht=null;
+hz.addEventListener('mouseenter',()=>{clearTimeout(ht);et.classList.add('show');});
+hz.addEventListener('mouseleave',()=>{ht=setTimeout(()=>{if(!editor.isActive)et.classList.remove('show');},400);});
+et.addEventListener('mouseenter',()=>clearTimeout(ht));
+et.addEventListener('mouseleave',()=>{ht=setTimeout(()=>{if(!editor.isActive)et.classList.remove('show');},400);});
+hz.addEventListener('click',()=>editor.toggle());
+addEventListener('keydown',e=>{
+  if((e.key==='e'||e.key==='E')&&e.target.getAttribute('contenteditable')!=='true')editor.toggle();
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();
+    const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='竞品对比.html';a.click();}
+});
+</script>
+
+
+</body></html>
